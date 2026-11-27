@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<!-- saved from url=(0043)file:///C:/Users/Soren/Desktop/Prompts.html -->
+<html lang="da"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;%F0%9F%9A%80&lt;/text&gt;&lt;/svg&gt;">
+  <title>Prompts</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --accent: #0f172a;
+      --highlight-bg: #e0f2fe;
+      --highlight-text: #0369a1;
+      --success: #15803d;
+      --prompt-bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      margin: 0;
+      padding: 1.25rem 1rem;
+    }
+
+    header {
+      max-width: 1320px;
+      margin: 0 auto 1.25rem auto;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .source-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .source-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .source-header label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    .clear-source {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.75rem;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+    }
+
+    .clear-source:hover {
+      color: var(--text);
+    }
+
+    textarea#source-input {
+      width: 100%;
+      min-height: 54px;
+      max-height: 220px;
+      resize: vertical;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea#source-input:focus {
+      outline: 2px solid #94a3b8;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(390px, 1fr));
+      gap: 1rem;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 450px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.75rem;
+      width: 21px;
+      height: 21px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .visual {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 0.25rem 0.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 50px;
+    }
+
+    .visual svg {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      flex: 1 1 130px;
+    }
+
+    .control-group label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    select, input[type="text"], input[type="number"] {
+      padding: 0.3rem 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    select:focus, input:focus {
+      outline: 2px solid #94a3b8;
+      border-color: var(--accent);
+    }
+
+    .prompt-output {
+      background: var(--prompt-bg);
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 0.65rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.79rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      flex-grow: 1;
+      color: #0f172a;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .prompt-output:hover {
+      border-color: #94a3b8;
+      background: #f1f5f9;
+    }
+
+    .prompt-output span[data-bind] {
+      background-color: var(--highlight-bg);
+      color: var(--highlight-text);
+      font-weight: 600;
+      padding: 0 0.25rem;
+      border-radius: 2px;
+    }
+
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.35rem;
+      padding-top: 0.15rem;
+    }
+
+    .status-msg {
+      font-size: 0.74rem;
+      color: var(--success);
+      font-weight: 600;
+      margin-right: auto;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .status-msg.visible {
+      opacity: 1;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+      text-decoration: none;
+    }
+
+    .icon-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    .icon-btn.copy-btn {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .icon-btn.copy-btn:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fælles SVG-gradient til Gemini-ikonerne -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <lineargradient id="gem-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#4285F4"></stop>
+        <stop offset="50%" stop-color="#9B72CB"></stop>
+        <stop offset="100%" stop-color="#D96570"></stop>
+      </lineargradient>
+    </defs>
+  </svg>
+
+  <header>
+    <div class="header-top">
+      <h1>Prompts</h1>
+    </div>
+    <div class="source-box">
+      <div class="source-header">
+        <label for="source-input">Kilde (valgfri tekst eller link – vedhæftes automatisk ved kopiering)</label>
+        <button type="button" class="clear-source" id="clear-source">Ryd</button>
+      </div>
+      <textarea id="source-input" placeholder="Indsæt tekst eller link til artikel, video, billede eller hjemmeside..."></textarea>
+    </div>
+  </header>
+
+  <main class="grid">
+
+    <!-- ==================== PROMPT 1 ==================== -->
+    <article class="card">
+      <div class="card-header">
+        <span class="badge">1</span>
+        <h2>Udtræk beslutningsgrundlag</h2>
+      </div>
+
+      <div class="visual">
+        <svg viewBox="0 0 260 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="10" y="15" font-size="8.5" fill="#64748b" font-family="sans-serif">STØJ &amp; DATA</text>
+          <polygon points="15,20 85,20 60,40 40,40" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"></polygon>
+          <line x1="50" y1="40" x2="50" y2="52" stroke="#0f172a" stroke-width="2"></line>
+          <polygon points="46,49 54,49 50,55" fill="#0f172a"></polygon>
+          <circle cx="115" cy="30" r="4.5" fill="#0369a1"></circle>
+          <text x="128" y="33" font-size="9.5" font-weight="bold" fill="#0f172a" font-family="sans-serif">INDSIGT → BESLUTNING</text>
+        </svg>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label>Fagrolle</label>
+          <select data-var="rolle">
+            <option value="senior softwarearkitekt">Senior softwarearkitekt</option>
+            <option value="forretningsudvikler">Forretningsudvikler</option>
+            <option value="produktchef">Produktchef</option>
+            <option value="økonomichef (CFO)">Økonomichef (CFO)</option>
+            <option value="teknisk projektleder">Teknisk projektleder</option>
+          </select>
+        </div>
+        <div class="control-group" style="max-width: 75px;">
+          <label>Antal</label>
+          <input type="number" data-var="antal" value="5" min="1" max="10">
+        </div>
+      </div>
+
+      <div class="prompt-output" title="Klik for at kopiere">Rolle: <span data-bind="rolle">senior softwarearkitekt</span>.
+Udtræk de <span data-bind="antal">5</span> vigtigste indsigter fra kilden, og angiv for hver indsigt, hvilken konkret beslutning den informerer.
+Brug kun fakta fra kilden. Skriv eksplicit, hvis datagrundlaget mangler.</div>
+
+      <div class="action-bar">
+      <span class="status-msg">Kopieret ✓</span>
+      <button type="button" class="icon-btn copy-btn" title="Kopier prompt til udklipsholder" aria-label="Kopier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+      </button>
+      <a class="icon-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" title="Åbn Gemini" aria-label="Gemini">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path fill="url(#gem-grad)" d="M12 2C12.4 7.5 16.5 11.6 22 12C16.5 12.4 12.4 16.5 12 22C11.6 16.5 7.5 12.4 2 12C7.5 11.6 11.6 7.5 12 2Z"></path>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://chatgpt.com/" target="_blank" rel="noopener" title="Åbn ChatGPT" aria-label="ChatGPT">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zm-9.02 12.61a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.79.79 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.09 4.78 2.75a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L3.99 14a4.5 4.5 0 0 1-1.65-6.1zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.66zm2.01-3.02l-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.79.79 0 0 0-.39.68zm1.1-2.37l2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"></path>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://grok.com/" target="_blank" rel="noopener" title="Åbn Grok" aria-label="Grok">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13.5 2.5C7.98 2.5 3.5 6.98 3.5 12.5c0 2.13.67 4.1 1.81 5.72L3.5 21.5l3.56-1.58A9.94 9.94 0 0 0 13.5 22.5c5.52 0 10-4.48 10-10 0-1.78-.47-3.45-1.29-4.9l-2.1 2.1c.25.88.39 1.82.39 2.8 0 3.87-3.13 7-7 7-1.63 0-3.13-.56-4.32-1.5L21.5 5.68 19.82 4 7.5 16.32A6.96 6.96 0 0 1 6.5 12.5c0-3.87 3.13-7 7-7 1.15 0 2.23.28 3.19.77l2.12-2.12A9.93 9.93 0 0 0 13.5 2.5z"></path>
+        </svg>
+      </a>
+    </div>
+    </article>
+
+    <!-- ==================== PROMPT 2 ==================== -->
+    <article class="card">
+      <div class="card-header">
+        <span class="badge">2</span>
+        <h2>Handlingsplan</h2>
+      </div>
+
+      <div class="visual">
+        <svg viewBox="0 0 260 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="10" width="38" height="40" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"></rect>
+          <line x1="27" y1="20" x2="51" y2="20" stroke="#64748b" stroke-width="1.5"></line>
+          <line x1="27" y1="28" x2="51" y2="28" stroke="#64748b" stroke-width="1.5"></line>
+          <line x1="27" y1="36" x2="43" y2="36" stroke="#64748b" stroke-width="1.5"></line>
+          <line x1="72" y1="30" x2="112" y2="30" stroke="#0369a1" stroke-width="2"></line>
+          <polygon points="109,25 119,30 109,35" fill="#0369a1"></polygon>
+          <rect x="130" y="10" width="110" height="40" rx="3" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"></rect>
+          <text x="140" y="27" font-size="8.5" font-weight="bold" fill="#0369a1" font-family="sans-serif">1. Handling + Ansvar</text>
+          <text x="140" y="41" font-size="8.5" font-weight="bold" fill="#0369a1" font-family="sans-serif">2. Quick win + KPI</text>
+        </svg>
+      </div>
+
+      <div class="controls">
+        <div class="control-group" style="max-width: 110px;">
+          <label>Maks. antal trin</label>
+          <input type="number" data-var="trin" value="5" min="2" max="10">
+        </div>
+      </div>
+
+      <div class="prompt-output" title="Klik for at kopiere">Omsæt kilden til en handlingsplan på maks. <span data-bind="trin">5</span> trin.
+Format pr. trin: Handling | Ansvarlig (skriv "Ikke angivet", hvis ej nævnt) | Quick win | Målbart resultat.
+Opfind ingen detaljer uden belæg i kilden.</div>
+
+      <div class="action-bar">
+      <span class="status-msg">Kopieret ✓</span>
+      <button type="button" class="icon-btn copy-btn" title="Kopier prompt til udklipsholder" aria-label="Kopier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+      </button>
+      <a class="icon-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" title="Åbn Gemini" aria-label="Gemini">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path fill="url(#gem-grad)" d="M12 2C12.4 7.5 16.5 11.6 22 12C16.5 12.4 12.4 16.5 12 22C11.6 16.5 7.5 12.4 2 12C7.5 11.6 11.6 7.5 12 2Z"></path>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://chatgpt.com/" target="_blank" rel="noopener" title="Åbn ChatGPT" aria-label="ChatGPT">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zm-9.02 12.61a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.79.79 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.09 4.78 2.75a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L3.99 14a4.5 4.5 0 0 1-1.65-6.1zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.66zm2.01-3.02l-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.79.79 0 0 0-.39.68zm1.1-2.37l2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"></path>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://grok.com/" target="_blank" rel="noopener" title="Åbn Grok" aria-label="Grok">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13.5 2.5C7.98 2.5 3.5 6.98 3.5 12.5c0 2.13.67 4.1 1.81 5.72L3.5 21.5l3.56-1.58A9.94 9.94 0 0 0 13.5 22.5c5.52 0 10-4.48 10-10 0-1.78-.47-3.45-1.29-4.9l-2.1 2.1c.25.88.39 1.82.39 2.8 0 3.87-3.13 7-7 7-1.63 0-3.13-.56-4.32-1.5L21.5 5.68 19.82 4 7.5 16.32A6.96 6.96 0 0 1 6.5 12.5c0-3.87 3.13-7 7-7 1.15 0 2.23.28 3.19.77l2.12-2.12A9.93 9.93 0 0 0 13.5 2.5z"></path>
+        </svg>
+      </a>
+    </div>
+    </article>
+
+    <!-- ==================== PROMPT 3 ==================== -->
+    <article class="card">
+      <div class="card-header">
+        <span class="badge">3</span>
+        <h2>Skjulte antagelser</h2>
+      </div>
+
+      <div class="visual">
+        <svg viewBox="0 0 260 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="15" y1="26" x2="115" y2="26" stroke="#0369a1" stroke-width="1.5" stroke-dasharray="3 2"></line>
+          <polygon points="65,8 82,26 48,26" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"></polygon>
+          <polygon points="48,26 82,26 95,52 35,52" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"></polygon>
+          <text x="125" y="21" font-size="8.5" font-weight="bold" fill="#0369a1" font-family="sans-serif">SYNLIGT ARGUMENT</text>
+          <text x="125" y="43" font-size="8.5" font-weight="bold" fill="#475569" font-family="sans-serif">SKJULTE ANTAGELSER</text>
+        </svg>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label>Fokusområde</label>
+          <select data-var="fokus">
+            <option value="hele argumentationen">Hele argumentationen</option>
+            <option value="tekniske og arkitektoniske præmisser">Tekniske og arkitektoniske præmisser</option>
+            <option value="økonomiske og ressourcemæssige præmisser">Økonomiske og ressourcemæssige præmisser</option>
+            <option value="tidsplan og afhængigheder">Tidsplan og afhængigheder</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="prompt-output" title="Klik for at kopiere">Identificer de vigtigste udtalte eller stiltiende antagelser bag <span data-bind="fokus">hele argumentationen</span> i kilden.
+Angiv for hver: (1) Hvad der tages for givet, og (2) Hvad der falder fra hinanden, hvis antagelsen er forkert.</div>
+
+      <div class="action-bar">
+      <span class="status-msg">Kopieret ✓</span>
+      <button type="button" class="icon-btn copy-btn" title="Kopier prompt til udklipsholder" aria-label="Kopier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+      </button>
+      <a class="icon-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" title="Åbn Gemini" aria-label="Gemini">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path fill="url(#gem-grad)" d="M12 2C12.4 7.5 16.5 11.6 22 12C16.5 12.4 12.4 16.5 12 22C11.6 16.5 7.5 12.4 2 12C7.5 11.6 11.6 7.5 12 2Z"></path>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://chatgpt.com/" target="_blank" rel="noopener" title="Åbn ChatGPT" aria-label="ChatGPT">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zm-9.02 12.61a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.79.79 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.09 4.78 2.75a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L3.99 14a4.5 4.5 0 0 1-1.65-6.1zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.66zm2.01-3.02l-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.79.79 0 0 0-.39.68zm1.1-2.37l2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"></path>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://grok.com/" target="_blank" rel="noopener" title="Åbn Grok" aria-label="Grok">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13.5 2.5C7.98 2.5 3.5 6.98 3.5 12.5c0 2.13.67 4.1 1.81 5.72L3.5 21.5l3.56-1.58A9.94 9.94 0 0 0 13.5 22.5c5.52 0 10-4.48 10-10 0-1.78-.47-3.45-1.29-4.9l-2.1 2.1c.25.88.39 1.82.39 2.8 0 3.87-3.13 7-7 7-1.63 0-3.13-.56-4.32-1.5L21.5 5.68 19.82 4 7.5 16.32A6.96 6.96 0 0 1 6.5 12.5c0-3.87 3.13-7 7-7 1.15 0 2.23.28 3.19.77l2.12-2.12A9.93 9.93 0 0 0 13.5 2.5z"></path>
+        </svg>
+      </a>
+    </div>
+    </article>
+
+    <!-- ==================== PROMPT 4 ==================== -->
+    <article class="card">
+      <div class="card-header">
+        <span class="badge">4</span>
+        <h2>Sammenlign perspektiver</h2>
+      </div>
+
+      <div class="visual">
+        <svg viewBox="0 0 260 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="65" cy="30" r="21" fill="#e0f2fe" fill-opacity="0.7" stroke="#0369a1" stroke-width="1.5"></circle>
+          <circle cx="95" cy="30" r="21" fill="#fef3c7" fill-opacity="0.7" stroke="#b45309" stroke-width="1.5"></circle>
+          <text x="48" y="33" font-size="8.5" font-weight="bold" fill="#0369a1" font-family="sans-serif">A</text>
+          <text x="106" y="33" font-size="8.5" font-weight="bold" fill="#b45309" font-family="sans-serif">B</text>
+          <text x="135" y="20" font-size="8.5" fill="#0f172a" font-family="sans-serif">• Fællesmængde</text>
+          <text x="135" y="33" font-size="8.5" fill="#0f172a" font-family="sans-serif">• Konfliktpunkter</text>
+          <text x="135" y="46" font-size="8.5" fill="#0f172a" font-family="sans-serif">• Bedste kontekst</text>
+        </svg>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label>Perspektiv A</label>
+          <input type="text" data-var="perspektivA" value="Kortsigtet drift">
+        </div>
+        <div class="control-group">
+          <label>Perspektiv B</label>
+          <input type="text" data-var="perspektivB" value="Langsigtet skalerbarhed">
+        </div>
+      </div>
+
+      <div class="prompt-output" title="Klik for at kopiere">Vurder kilden ud fra to perspektiver: <span data-bind="perspektivA">Kortsigtet drift</span> (A) vs. <span data-bind="perspektivB">Langsigtet skalerbarhed</span> (B).
+Opdel svaret skarpt i:
+- Fællesmængde (enighed)
+- Konfliktpunkter (direkte uenighed)
+- Kontekst (hvornår er A bedst, og hvornår er B bedst?)</div>
+
+      <div class="action-bar">
+      <span class="status-msg">Kopieret ✓</span>
+      <button type="button" class="icon-btn copy-btn" title="Kopier prompt til udklipsholder" aria-label="Kopier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+      </button>
+      <a class="icon-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" title="Åbn Gemini" aria-label="Gemini">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path fill="url(#gem-grad)" d="M12 2C12.4 7.5 16.5 11.6 22 12C16.5 12.4 12.4 16.5 12 22C11.6 16.5 7.5 12.4 2 12C7.5 11.6 11.6 7.5 12 2Z"></path>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://chatgpt.com/" target="_blank" rel="noopener" title="Åbn ChatGPT" aria-label="ChatGPT">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zm-9.02 12.61a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.79.79 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.09 4.78 2.75a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L3.99 14a4.5 4.5 0 0 1-1.65-6.1zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.66zm2.01-3.02l-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.79.79 0 0 0-.39.68zm1.1-2.37l2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"></path>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://grok.com/" target="_blank" rel="noopener" title="Åbn Grok" aria-label="Grok">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13.5 2.5C7.98 2.5 3.5 6.98 3.5 12.5c0 2.13.67 4.1 1.81 5.72L3.5 21.5l3.56-1.58A9.94 9.94 0 0 0 13.5 22.5c5.52 0 10-4.48 10-10 0-1.78-.47-3.45-1.29-4.9l-2.1 2.1c.25.88.39 1.82.39 2.8 0 3.87-3.13 7-7 7-1.63 0-3.13-.56-4.32-1.5L21.5 5.68 19.82 4 7.5 16.32A6.96 6.96 0 0 1 6.5 12.5c0-3.87 3.13-7 7-7 1.15 0 2.23.28 3.19.77l2.12-2.12A9.93 9.93 0 0 0 13.5 2.5z"></path>
+        </svg>
+      </a>
+    </div>
+    </article>
+
+    <!-- ==================== PROMPT 5 ==================== -->
+    <article class="card">
+      <div class="card-header">
+        <span class="badge">5</span>
+        <h2>Vurder gennem en rolle</h2>
+      </div>
+
+      <div class="visual">
+        <svg viewBox="0 0 260 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="15" y1="30" x2="55" y2="30" stroke="#0f172a" stroke-width="2"></line>
+          <polygon points="55,10 95,30 55,50" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"></polygon>
+          <line x1="95" y1="30" x2="135" y2="16" stroke="#0369a1" stroke-width="1.8"></line>
+          <line x1="95" y1="30" x2="135" y2="30" stroke="#0369a1" stroke-width="1.8"></line>
+          <line x1="95" y1="30" x2="135" y2="44" stroke="#0369a1" stroke-width="1.8"></line>
+          <text x="142" y="19" font-size="8.5" fill="#0f172a" font-family="sans-serif">Kriterie 1</text>
+          <text x="142" y="33" font-size="8.5" fill="#0f172a" font-family="sans-serif">Kriterie 2</text>
+          <text x="142" y="47" font-size="8.5" fill="#0f172a" font-family="sans-serif">Kriterie 3</text>
+        </svg>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label>Målgruppe / Rolle</label>
+          <select data-var="maalgruppe">
+            <option value="backend-udvikler">Backend-udvikler</option>
+            <option value="systemarkitekt">Systemarkitekt</option>
+            <option value="økonomichef">Økonomichef</option>
+            <option value="slutbruger / kunde">Slutbruger / kunde</option>
+            <option value="jurist / compliance">Jurist / compliance</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Vurderingskriterier</label>
+          <input type="text" data-var="kriterier" value="gennemførbarhed, vedligehold og pris">
+        </div>
+      </div>
+
+      <div class="prompt-output" title="Klik for at kopiere">Filtrer kilden udelukkende for en <span data-bind="maalgruppe">backend-udvikler</span> med fokus på: <span data-bind="kriterier">gennemførbarhed, vedligehold og pris</span>.
+Udelad alt irrelevant for rollen, og påpeg hvis kilden mangler data til at vurdere et kriterie.</div>
+
+      <div class="action-bar">
+      <span class="status-msg">Kopieret ✓</span>
+      <button type="button" class="icon-btn copy-btn" title="Kopier prompt til udklipsholder" aria-label="Kopier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+      </button>
+      <a class="icon-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" title="Åbn Gemini" aria-label="Gemini">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path fill="url(#gem-grad)" d="M12 2C12.4 7.5 16.5 11.6 22 12C16.5 12.4 12.4 16.5 12 22C11.6 16.5 7.5 12.4 2 12C7.5 11.6 11.6 7.5 12 2Z"></path>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://chatgpt.com/" target="_blank" rel="noopener" title="Åbn ChatGPT" aria-label="ChatGPT">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zm-9.02 12.61a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.79.79 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.09 4.78 2.75a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L3.99 14a4.5 4.5 0 0 1-1.65-6.1zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.66zm2.01-3.02l-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.79.79 0 0 0-.39.68zm1.1-2.37l2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"></path>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://grok.com/" target="_blank" rel="noopener" title="Åbn Grok" aria-label="Grok">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13.5 2.5C7.98 2.5 3.5 6.98 3.5 12.5c0 2.13.67 4.1 1.81 5.72L3.5 21.5l3.56-1.58A9.94 9.94 0 0 0 13.5 22.5c5.52 0 10-4.48 10-10 0-1.78-.47-3.45-1.29-4.9l-2.1 2.1c.25.88.39 1.82.39 2.8 0 3.87-3.13 7-7 7-1.63 0-3.13-.56-4.32-1.5L21.5 5.68 19.82 4 7.5 16.32A6.96 6.96 0 0 1 6.5 12.5c0-3.87 3.13-7 7-7 1.15 0 2.23.28 3.19.77l2.12-2.12A9.93 9.93 0 0 0 13.5 2.5z"></path>
+        </svg>
+      </a>
+    </div>
+    </article>
+
+    <!-- ==================== PROMPT 6 ==================== -->
+    <article class="card">
+      <div class="card-header">
+        <span class="badge">6</span>
+        <h2>Udtræk procesmodel</h2>
+      </div>
+
+      <div class="visual">
+        <svg viewBox="0 0 260 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="15" y="18" width="55" height="24" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"></rect>
+          <text x="27" y="33" font-size="8.5" font-weight="bold" fill="#0f172a" font-family="sans-serif">INPUT</text>
+          <line x1="70" y1="30" x2="92" y2="30" stroke="#0f172a" stroke-width="1.5"></line>
+          <polygon points="89,26 96,30 89,34" fill="#0f172a"></polygon>
+          <rect x="98" y="18" width="64" height="24" rx="4" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"></rect>
+          <text x="111" y="33" font-size="8.5" font-weight="bold" fill="#0369a1" font-family="sans-serif">PROCES</text>
+          <line x1="162" y1="30" x2="184" y2="30" stroke="#0f172a" stroke-width="1.5"></line>
+          <polygon points="181,26 188,30 181,34" fill="#0f172a"></polygon>
+          <rect x="190" y="18" width="55" height="24" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"></rect>
+          <text x="198" y="33" font-size="8.5" font-weight="bold" fill="#0f172a" font-family="sans-serif">OUTPUT</text>
+        </svg>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label>Format for model</label>
+          <select data-var="format">
+            <option value="en trinvis liste">Trinvis liste</option>
+            <option value="en Markdown-tabel">Markdown-tabel</option>
+            <option value="en tjekliste">Tjekliste</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="prompt-output" title="Klik for at kopiere">Indeholder kilden en gentagelig arbejdsgang eller metode?
+- Ja: Opstil den som <span data-bind="format">en trinvis liste</span> med [Input] → [Proces] → [Output] for hvert trin.
+- Nej: Svar blot, at kilden ikke beskriver en procesmodel.</div>
+
+      <div class="action-bar">
+      <span class="status-msg">Kopieret ✓</span>
+      <button type="button" class="icon-btn copy-btn" title="Kopier prompt til udklipsholder" aria-label="Kopier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+      </button>
+      <a class="icon-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" title="Åbn Gemini" aria-label="Gemini">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path fill="url(#gem-grad)" d="M12 2C12.4 7.5 16.5 11.6 22 12C16.5 12.4 12.4 16.5 12 22C11.6 16.5 7.5 12.4 2 12C7.5 11.6 11.6 7.5 12 2Z"></path>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://chatgpt.com/" target="_blank" rel="noopener" title="Åbn ChatGPT" aria-label="ChatGPT">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zm-9.02 12.61a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.79.79 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.09 4.78 2.75a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L3.99 14a4.5 4.5 0 0 1-1.65-6.1zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.66zm2.01-3.02l-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.79.79 0 0 0-.39.68zm1.1-2.37l2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"></path>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://grok.com/" target="_blank" rel="noopener" title="Åbn Grok" aria-label="Grok">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13.5 2.5C7.98 2.5 3.5 6.98 3.5 12.5c0 2.13.67 4.1 1.81 5.72L3.5 21.5l3.56-1.58A9.94 9.94 0 0 0 13.5 22.5c5.52 0 10-4.48 10-10 0-1.78-.47-3.45-1.29-4.9l-2.1 2.1c.25.88.39 1.82.39 2.8 0 3.87-3.13 7-7 7-1.63 0-3.13-.56-4.32-1.5L21.5 5.68 19.82 4 7.5 16.32A6.96 6.96 0 0 1 6.5 12.5c0-3.87 3.13-7 7-7 1.15 0 2.23.28 3.19.77l2.12-2.12A9.93 9.93 0 0 0 13.5 2.5z"></path>
+        </svg>
+      </a>
+    </div>
+    </article>
+
+    <!-- ==================== PROMPT 7 ==================== -->
+    <article class="card">
+      <div class="card-header">
+        <span class="badge">7</span>
+        <h2>Modargumenter &amp; nuancer</h2>
+      </div>
+
+      <div class="visual">
+        <svg viewBox="0 0 260 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="25" y1="16" x2="95" y2="16" stroke="#94a3b8" stroke-width="2"></line>
+          <polygon points="92,12 100,16 92,20" fill="#94a3b8"></polygon>
+          <line x1="25" y1="44" x2="95" y2="44" stroke="#94a3b8" stroke-width="2"></line>
+          <polygon points="92,40 100,44 92,48" fill="#94a3b8"></polygon>
+          <line x1="100" y1="30" x2="28" y2="30" stroke="#b91c1c" stroke-width="2.5"></line>
+          <polygon points="32,25 22,30 32,35" fill="#b91c1c"></polygon>
+          <text x="115" y="28" font-size="8.5" font-weight="bold" fill="#b91c1c" font-family="sans-serif">MODARGUMENT</text>
+          <text x="115" y="40" font-size="8" fill="#475569" font-family="sans-serif">(Faktuelt forankret)</text>
+        </svg>
+      </div>
+
+      <div class="controls">
+        <div class="control-group" style="max-width: 75px;">
+          <label>Antal</label>
+          <input type="number" data-var="modantal" value="3" min="1" max="6">
+        </div>
+      </div>
+
+      <div class="prompt-output" title="Klik for at kopiere">Find de <span data-bind="modantal">3</span> stærkeste faglige modargumenter eller nuancer mod kildens hovedkonklusion.
+Krav: Maks. 2 sætninger pr. punkt + konkret belæg/svaghed fra kilden. Ingen søgte påstande.</div>
+
+      <div class="action-bar">
+      <span class="status-msg">Kopieret ✓</span>
+      <button type="button" class="icon-btn copy-btn" title="Kopier prompt til udklipsholder" aria-label="Kopier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+      </button>
+      <a class="icon-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" title="Åbn Gemini" aria-label="Gemini">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path fill="url(#gem-grad)" d="M12 2C12.4 7.5 16.5 11.6 22 12C16.5 12.4 12.4 16.5 12 22C11.6 16.5 7.5 12.4 2 12C7.5 11.6 11.6 7.5 12 2Z"></path>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://chatgpt.com/" target="_blank" rel="noopener" title="Åbn ChatGPT" aria-label="ChatGPT">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zm-9.02 12.61a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.79.79 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.09 4.78 2.75a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L3.99 14a4.5 4.5 0 0 1-1.65-6.1zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.66zm2.01-3.02l-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.79.79 0 0 0-.39.68zm1.1-2.37l2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"></path>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://grok.com/" target="_blank" rel="noopener" title="Åbn Grok" aria-label="Grok">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13.5 2.5C7.98 2.5 3.5 6.98 3.5 12.5c0 2.13.67 4.1 1.81 5.72L3.5 21.5l3.56-1.58A9.94 9.94 0 0 0 13.5 22.5c5.52 0 10-4.48 10-10 0-1.78-.47-3.45-1.29-4.9l-2.1 2.1c.25.88.39 1.82.39 2.8 0 3.87-3.13 7-7 7-1.63 0-3.13-.56-4.32-1.5L21.5 5.68 19.82 4 7.5 16.32A6.96 6.96 0 0 1 6.5 12.5c0-3.87 3.13-7 7-7 1.15 0 2.23.28 3.19.77l2.12-2.12A9.93 9.93 0 0 0 13.5 2.5z"></path>
+        </svg>
+      </a>
+    </div>
+    </article>
+
+    <!-- ==================== PROMPT 8 ==================== -->
+    <article class="card">
+      <div class="card-header">
+        <span class="badge">8</span>
+        <h2>80/20-prioritering</h2>
+      </div>
+
+      <div class="visual">
+        <svg viewBox="0 0 260 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="75,48 83,36 91,48" fill="#475569"></polygon>
+          <line x1="25" y1="26" x2="115" y2="42" stroke="#0f172a" stroke-width="2.5"></line>
+          <circle cx="30" cy="20" r="4.5" fill="#0369a1"></circle>
+          <rect x="98" y="25" width="15" height="14" rx="2" fill="#0f172a"></rect>
+          <text x="128" y="28" font-size="8.5" font-weight="bold" fill="#0369a1" font-family="sans-serif">LILLE INDSATS</text>
+          <text x="128" y="40" font-size="8.5" font-weight="bold" fill="#0f172a" font-family="sans-serif">→ STOR EFFEKT</text>
+        </svg>
+      </div>
+
+      <div class="controls">
+        <div class="control-group" style="max-width: 75px;">
+          <label>Antal</label>
+          <input type="number" data-var="levantal" value="3" min="1" max="5">
+        </div>
+      </div>
+
+      <div class="prompt-output" title="Klik for at kopiere">Udpeg de <span data-bind="levantal">3</span> punkter i kilden med størst leverage (mindst indsats → størst effekt).
+Angiv for hvert punkt: Indsats, forventet effekt og hvorfor det slår de øvrige tiltag. Basér svaret udelukkende på kilden.</div>
+
+      <div class="action-bar">
+      <span class="status-msg">Kopieret ✓</span>
+      <button type="button" class="icon-btn copy-btn" title="Kopier prompt til udklipsholder" aria-label="Kopier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+      </button>
+      <a class="icon-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" title="Åbn Gemini" aria-label="Gemini">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path fill="url(#gem-grad)" d="M12 2C12.4 7.5 16.5 11.6 22 12C16.5 12.4 12.4 16.5 12 22C11.6 16.5 7.5 12.4 2 12C7.5 11.6 11.6 7.5 12 2Z"></path>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://chatgpt.com/" target="_blank" rel="noopener" title="Åbn ChatGPT" aria-label="ChatGPT">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zm-9.02 12.61a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.79.79 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.09 4.78 2.75a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L3.99 14a4.5 4.5 0 0 1-1.65-6.1zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.66zm2.01-3.02l-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.79.79 0 0 0-.39.68zm1.1-2.37l2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"></path>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://grok.com/" target="_blank" rel="noopener" title="Åbn Grok" aria-label="Grok">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13.5 2.5C7.98 2.5 3.5 6.98 3.5 12.5c0 2.13.67 4.1 1.81 5.72L3.5 21.5l3.56-1.58A9.94 9.94 0 0 0 13.5 22.5c5.52 0 10-4.48 10-10 0-1.78-.47-3.45-1.29-4.9l-2.1 2.1c.25.88.39 1.82.39 2.8 0 3.87-3.13 7-7 7-1.63 0-3.13-.56-4.32-1.5L21.5 5.68 19.82 4 7.5 16.32A6.96 6.96 0 0 1 6.5 12.5c0-3.87 3.13-7 7-7 1.15 0 2.23.28 3.19.77l2.12-2.12A9.93 9.93 0 0 0 13.5 2.5z"></path>
+        </svg>
+      </a>
+    </div>
+    </article>
+
+  </main>
+
+  <script>
+    const ACTION_BAR_HTML = `
+      <span class="status-msg">Kopieret ✓</span>
+      <button type="button" class="icon-btn copy-btn" title="Kopier prompt til udklipsholder" aria-label="Kopier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+      </button>
+      <a class="icon-btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" title="Åbn Gemini" aria-label="Gemini">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path fill="url(#gem-grad)" d="M12 2C12.4 7.5 16.5 11.6 22 12C16.5 12.4 12.4 16.5 12 22C11.6 16.5 7.5 12.4 2 12C7.5 11.6 11.6 7.5 12 2Z"/>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://chatgpt.com/" target="_blank" rel="noopener" title="Åbn ChatGPT" aria-label="ChatGPT">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zm-9.02 12.61a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.79.79 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.09 4.78 2.75a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0L3.99 14a4.5 4.5 0 0 1-1.65-6.1zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.66zm2.01-3.02l-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.79.79 0 0 0-.39.68zm1.1-2.37l2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"/>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://grok.com/" target="_blank" rel="noopener" title="Åbn Grok" aria-label="Grok">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13.5 2.5C7.98 2.5 3.5 6.98 3.5 12.5c0 2.13.67 4.1 1.81 5.72L3.5 21.5l3.56-1.58A9.94 9.94 0 0 0 13.5 22.5c5.52 0 10-4.48 10-10 0-1.78-.47-3.45-1.29-4.9l-2.1 2.1c.25.88.39 1.82.39 2.8 0 3.87-3.13 7-7 7-1.63 0-3.13-.56-4.32-1.5L21.5 5.68 19.82 4 7.5 16.32A6.96 6.96 0 0 1 6.5 12.5c0-3.87 3.13-7 7-7 1.15 0 2.23.28 3.19.77l2.12-2.12A9.93 9.93 0 0 0 13.5 2.5z"/>
+        </svg>
+      </a>
+    `;
+
+    const sourceInput = document.getElementById('source-input');
+    document.getElementById('clear-source').addEventListener('click', () => {
+      sourceInput.value = '';
+      sourceInput.focus();
+    });
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      return Promise.resolve();
+    }
+
+    document.querySelectorAll('.card').forEach(card => {
+      const output = card.querySelector('.prompt-output');
+      const actionBar = card.querySelector('.action-bar');
+      actionBar.innerHTML = ACTION_BAR_HTML;
+
+      const copyBtn = actionBar.querySelector('.copy-btn');
+      const statusMsg = actionBar.querySelector('.status-msg');
+
+      card.querySelectorAll('[data-var]').forEach(control => {
+        const update = () => {
+          const name = control.dataset.var;
+          const val = control.value.trim() || `[${name}]`;
+          card.querySelectorAll(`[data-bind="${name}"]`).forEach(span => {
+            span.textContent = val;
+          });
+        };
+        control.addEventListener('input', update);
+        control.addEventListener('change', update);
+      });
+
+      const handleCopy = () => {
+        const promptText = output.innerText.trim();
+        const sourceText = sourceInput.value.trim();
+        const finalPayload = sourceText
+          ? `${promptText}\n\nKilde:\n${sourceText}`
+          : promptText;
+
+        copyText(finalPayload).then(() => {
+          statusMsg.textContent = sourceText ? 'Kopieret inkl. kilde ✓' : 'Kopieret ✓';
+          statusMsg.classList.add('visible');
+          setTimeout(() => statusMsg.classList.remove('visible'), 1800);
+        });
+      };
+
+      copyBtn.addEventListener('click', handleCopy);
+      output.addEventListener('click', handleCopy);
+    });
+  </script>
+
+</body></html>
