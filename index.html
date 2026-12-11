@@ -808,25 +808,22 @@ Angiv for hvert punkt: Indsats, forventet effekt og hvorfor det slår de øvrige
 <!-- ==================== PROMPT 9 ==================== -->
 <article class="card">
   <div class="card-header">
-    <span class="badge">PROMPT 9</span>
-    <h3>Feynman princippet – lær et emne</h3>
+    <span class="badge">9</span>
+    <h2>Feynman princippet – lær et emne</h2>
   </div>
 
   <div class="card-visual">
-    <svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="65" cy="60" r="38" fill="#e0e7ff"/>
-      <path d="M65 22 A38 38 0 0 1 65 98 Z" fill="#6366f1"/>
-      <text x="65" y="56" text-anchor="middle" font-size="12" fill="#3730a3">20%</text>
-      <text x="65" y="72" text-anchor="middle" font-size="9" fill="#3730a3">indsats</text>
-      <path d="M115 60 H190 M180 50 L190 60 L180 70" stroke="currentColor" stroke-width="2" fill="none"/>
-      <rect x="205" y="25" width="100" height="70" rx="10" fill="#dcfce7"/>
-      <text x="255" y="55" text-anchor="middle" font-size="20" font-weight="bold" fill="#166534">80%</text>
-      <text x="255" y="72" text-anchor="middle" font-size="10" fill="#166534">forståelse</text>
-    </svg>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <label for="prompt-9-topic">Emne</label>
+      <input id="prompt-9-topic" type="text" data-var="EMNE" placeholder="Skriv et emne">
+    </div>
   </div>
 
 <div class="prompt-output">
-Lær mig [EMNE] med Feynman-teknikken.
+Lær mig <span data-bind="EMNE">[EMNE]</span> med Feynman-teknikken.
 
 1. Find de vigtigste begreber, der giver 80 % af forståelsen, skær ind til benet.
 2. Forklar dem enkelt, som til en nybegynder, med konkrete eksempler.
