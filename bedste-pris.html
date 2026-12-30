@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;%F0%9F%9A%80&lt;/text&gt;&lt;/svg&gt;">
+  <title>Bedste pris – Prompts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <h1>Prompts – Bedste pris</h1>
+      <nav class="site-nav" aria-label="Sider">
+        <a href="index.html" class="nav-link">Analyse</a>
+        <a href="bedste-pris.html" class="nav-link active" aria-current="page">Bedste pris</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="grid" id="prompts-grid"></main>
+
+  <!--
+    TILFØJ NYE PROMPTS HERUNDER:
+    - Start hver prompt med "## Titel"
+    - #Feltnavn bliver automatisk til et tekstfelt (fx #Fra, #Til, #Afrejsedato)
+    - #Feltnavn:valg1|valg2 bliver automatisk til en dropdown/select (fx #Billettype:direkte|retur)
+    - Ingen HTML eller JavaScript nødvendig!
+  -->
+  <script type="text/plain" id="prompts">
+## Find billigste flybillet
+Du er en erfaren prisanalytiker med speciale i flybilletter.
+Find de billigste måder at booke min flyrejse på – også muligheder, som flyselskaberne ikke selv fremhæver: alternative afrejse- og ankomstlufthavne i nærheden, opdelte ruter på separate billetter og billetter med skjult mellemlanding (hidden city).
+Sammenlign almindelige ruter med de opdelte alternativer, forklar prisforskellen, og opstil de billigste lovlige løsninger i prioriteret rækkefølge. Nævn kort eventuelle risici ved separate billetter eller skjult mellemlanding.
+
+Flyrejse: fra #Fra til #Til | Billettype: #Billettype:direkte|retur | Afrejsedato: #Afrejsedato.
+
+## Find billigste hotel eller Airbnb
+Du er en erfaren prisanalytiker med speciale i hoteller og ferieboliger.
+Find de billigste måder at booke overnatning på – også muligheder, som bookingportalerne ikke selv fremhæver: nærliggende kvarterer med nem transport, direkte booking hos hotellet over for portaler, opdeling af opholdet ved store prisforskelle mellem hverdage og weekend samt rabatmuligheder på Airbnb (fx længere ophold eller nye udlejere).
+Sammenlign den samlede pris inkl. rengørings-, service- og turistskatter for både hoteller og Airbnb, forklar prisforskellen, og opstil de bedste billige løsninger i prioriteret rækkefølge.
+
+Ophold: #By | Antal personer: #AntalPersoner:1|2|3|4|5|6+ | Ankomst: #Ankomst | Antal dage: #AntalDage.
+  </script>
+
+  <script src="app.js"></script>
+</body>
+</html>

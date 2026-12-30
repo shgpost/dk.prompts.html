@@ -2,11 +2,18 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-En letvægts, afhængighedsfri enkeltfils-webapplikation (`index.html`) med strukturerede, parametriserede danske prompt-skabeloner til AI-assistenter som Gemini, ChatGPT og Grok.
+En letvægts, afhængighedsfri statisk HTML/CSS/JS-webapplikation med strukturerede, parametriserede danske prompt-skabeloner til AI-assistenter som Gemini, ChatGPT og Grok.
+
+**Live demo:** [https://shgpost.github.io/dk.prompts.html/](https://shgpost.github.io/dk.prompts.html/)
+
+## Sider
+
+- **Analyse** ([index.html](index.html) / [live](https://shgpost.github.io/dk.prompts.html/)) – 9 strukturerede analyse- og læringsprompts med fælles kildefelt.
+- **Bedste pris** ([bedste-pris.html](bedste-pris.html) / [live](https://shgpost.github.io/dk.prompts.html/bedste-pris.html)) – Mobilvenlig side til prisjagt (fly, hoteller og Airbnb). Nye prompts tilføjes som ren tekst med `## Titel`, hvor `#Feltnavn` bliver til et tekstfelt og `#Feltnavn:valg1|valg2` bliver til en dropdown.
 
 ## Funktioner
 
-- **Ingen afhængigheder eller build-trin** – Hele applikationen ligger i en enkelt `index.html` og kører direkte i browseren.
+- **Ingen afhængigheder eller build-trin** – Ren statisk HTML, CSS (`style.css`) og JavaScript (`app.js`), der kører direkte i browseren.
 - **Dynamiske parametre med live-opdatering** – Dropdowns og tekst-/talfelter (`data-var`) opdaterer promptteksten øjeblikkeligt (`data-bind`).
 - **Fælles kildefelt** – Indsæt tekst eller et link i feltet **Kilde** øverst på siden, så bliver det automatisk vedhæftet, når du kopierer en prompt.
 - **Et-kliks kopiering** – Klik på kopier-knappen eller direkte på selve promptfeltet for at kopiere til udklipsholderen (med fallback til `document.execCommand`, hvis Clipboard API ikke er tilgængeligt).
@@ -17,15 +24,15 @@ En letvægts, afhængighedsfri enkeltfils-webapplikation (`index.html`) med stru
 
 | # | Prompt | Parametre |
 |---|--------|-----------|
-| 1 | **Udtræk beslutningsgrundlag** | `Fagrolle`, `Antal` |
+| 1 | **Uddrag beslutningsgrundlag** | `Fagrolle`, `Antal` |
 | 2 | **Handlingsplan** | `Maks. antal trin` |
 | 3 | **Skjulte antagelser** | `Fokusområde` |
 | 4 | **Sammenlign perspektiver** | `Perspektiv A`, `Perspektiv B` |
-| 5 | **Vurder gennem en rolle** | `Målgruppe / Rolle`, `Vurderingskriterier` |
-| 6 | **Udtræk procesmodel** | `Format for model` |
+| 5 | **Vurder ud fra en rolle** | `Målgruppe / Rolle`, `Vurderingskriterier` |
+| 6 | **Kortlæg procesmodel** | `Format for model` |
 | 7 | **Modargumenter & nuancer** | `Antal` |
 | 8 | **80/20-prioritering** | `Antal` |
-| 9 | **Feynman princippet – lær et emne** | `Emne` |
+| 9 | **Feynman-teknikken – lær et emne** | `Emne` |
 
 ## Kom i gang
 
@@ -60,14 +67,16 @@ Da projektet består af én statisk HTML-fil uden build-trin, kan det hostes dir
 
 ## Teknisk opbygning
 
-Alt ligger samlet i [index.html](index.html):
+Siderne deler fælles styling og logik uden eksterne afhængigheder:
 
-- **Styling:** Indlejret CSS med CSS-variabler (`:root`) og et responsivt CSS Grid (`.grid`).
-- **Struktur:** Hvert promptkort er et `<article class="card">`-element inde i `<main class="grid">`.
-- **Interaktivitet (inline JavaScript):**
-  - Elementer med `data-var="<navn>"` binder deres værdi til alle `<span data-bind="<navn>">` inden for samme kort.
-  - Handlingsbjælken (`.action-bar`) udfyldes automatisk via `ACTION_BAR_HTML` med kopier-knap, statusbesked og links til Gemini, ChatGPT og Grok.
-  - Ved kopiering kombineres den aktuelle prompttekst med indholdet fra `#source-input`, hvis feltet ikke er tomt.
+- **[style.css](style.css):** Fælles design-variabler (`:root`), navigation, kortlayout, responsivt CSS Grid og mobiltilpasning.
+- **[app.js](app.js):** Fælles JavaScript, som:
+  - indsætter SVG-gradienten til Gemini-ikonerne og udfylder `.action-bar` på alle kort med kopier-knap, statusbesked og links til Gemini, ChatGPT og Grok,
+  - binder `[data-var]`-felter live til `<span data-bind="...">`,
+  - parser ren tekst (`## Titel`, `#Feltnavn` og `#Feltnavn:valg1|valg2`) fra `<script type="text/plain" id="prompts">` på sider som `bedste-pris.html`,
+  - håndterer kopiering til udklipsholderen (og vedhæfter `#source-input`, hvis siden har et kildefelt).
+- **[index.html](index.html):** 9 analyse- og læringsprompts som `<article class="card">`-elementer med et fælles kildefelt (`#source-input`).
+- **[bedste-pris.html](bedste-pris.html):** Enkel skabelon til ren-tekst prompts, hvor `## Titel` starter et nyt kort, `#Feltnavn` bliver til et tekstfelt, og `#Feltnavn:valg1|valg2` bliver til en dropdown.
 
 ## Bidrag
 
