@@ -1,0 +1,96 @@
+# Bidrag til dk.prompts.html
+
+Tak for din interesse i at bidrage til `dk.prompts.html`! Alle former for bidrag er velkomne, herunder:
+
+- Nye prompt-skabeloner på dansk
+- Forbedringer og præciseringer af eksisterende prompts
+- Fejlrettelser (f.eks. kopiering, bindinger eller layout)
+- Forbedringer af brugeroplevelse, responsivitet og tilgængelighed
+- Forbedringer til dokumentationen
+
+## Sådan bidrager du (arbejdsgang)
+
+1. **Fork repository'et** på GitHub til din egen konto.
+2. **Klon din fork** lokalt:
+   ```bash
+   git clone https://github.com/<dit-brugernavn>/dk.prompts.html.git
+   cd dk.prompts.html
+   ```
+3. **Opret en ny branch** til din ændring:
+   ```bash
+   git checkout -b tilfoej/ny-prompt
+   ```
+4. **Foretag dine ændringer** og test `index.html` lokalt i en browser.
+5. **Commit dine ændringer** med en klar og beskrivende besked:
+   ```bash
+   git add index.html
+   git commit -m "Tilføj prompt for <kort beskrivelse>"
+   ```
+6. **Push til din fork** og åbn en **Pull Request** mod `main`-branchen i dette repository.
+
+Beskriv gerne kort i din Pull Request, hvad du har ændret, og hvordan det er testet.
+
+## Sådan tilføjer du et nyt promptkort
+
+Alle promptkort ligger som `<article class="card">`-elementer inde i `<main class="grid">` i [index.html](index.html).
+
+Brug følgende skabelon som udgangspunkt:
+
+```html
+<!-- ==================== PROMPT 10 ==================== -->
+<article class="card">
+  <div class="card-header">
+    <span class="badge">10</span>
+    <h2>Titel på prompt</h2>
+  </div>
+
+  <!-- Valgfri SVG-illustration -->
+  <div class="visual">
+    <svg viewBox="0 0 260 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Enkel SVG-grafik -->
+    </svg>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <label for="prompt-10-eksempel">Parameter</label>
+      <input id="prompt-10-eksempel" type="text" data-var="eksempel" value="standardværdi">
+    </div>
+  </div>
+
+  <div class="prompt-output" title="Klik for at kopiere">Skriv din prompt her med <span data-bind="eksempel">standardværdi</span>.</div>
+
+  <div class="action-bar"></div>
+</article>
+```
+
+**Vigtigt:**
+- Lad `<div class="action-bar"></div>` være tom – sidens inline `<script>` indsætter automatisk kopier-knap, statusbesked og links til Gemini, ChatGPT og Grok via `ACTION_BAR_HTML`.
+- Sørg for, at `data-var="..."` på kontrolfeltet matcher `data-bind="..."` på det tilhørende `<span>` i `.prompt-output`.
+
+## Retningslinjer for kvalitet og kode
+
+- **Hold projektet afhængighedsfrit:** Alt skal kunne køre direkte fra én `index.html` uden eksterne CDN-scripts, frameworks eller build-trin.
+- **Skriv klart dansk:** Både brugerflade og prompts bør være skrevet på letlæseligt og præcist dansk.
+- **Gør prompts konkrete og kildeforankrede:** Undgå vage instruktioner. Angiv tydeligt ønsket format, begrænsninger og hvordan manglende data skal håndteres.
+- **Test før PR:** Verificér i en browser, at:
+  - Alle `data-var`-felter opdaterer promptteksten korrekt.
+  - Kopiering virker både med og uden indhold i feltet **Kilde**.
+  - Kortet ser pænt ud på både desktop og smalle skærme (mobilbredde).
+
+## Fejlrapporter og forslag (Issues)
+
+Opret gerne et Issue på GitHub, hvis du finder en fejl eller har en idé til en ny funktion eller prompt. Inkludér så vidt muligt:
+
+- En kort beskrivelse af problemet eller forslaget
+- Trin til at genskabe fejlen
+- Hvilken browser og hvilket styresystem du bruger
+- Forventet vs. faktisk opførsel
+
+## God tone
+
+Vi ønsker et åbent, respektfuldt og konstruktivt fællesskab. Hold diskussioner saglige, vær hjælpsom i reviews, og antag gode intentioner.
+
+## Licens
+
+Ved at indsende bidrag til dette repository accepterer du, at dine bidrag stilles til rådighed under projektets [MIT-licens](LICENSE).
