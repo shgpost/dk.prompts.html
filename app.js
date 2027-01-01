@@ -145,11 +145,15 @@ const promptsEl = document.getElementById('prompts');
 const promptsGrid = document.getElementById('prompts-grid');
 
 if (promptsEl && promptsGrid) {
+  const promptSuffix = (promptsEl.dataset.suffix || '').trim();
   const prompts = parsePlainTextPrompts(promptsEl.textContent);
 
   prompts.forEach((prompt, index) => {
     const cardNumber = index + 1;
-    const tags = extractTags(prompt.tekst);
+    const promptTekst = promptSuffix && !prompt.tekst.includes(promptSuffix)
+      ? `${prompt.tekst}\n${promptSuffix}`
+      : prompt.tekst;
+    const tags = extractTags(promptTekst);
     const tagMap = new Map(tags.map(t => [t.name, t.options]));
 
     const card = document.createElement('article');
@@ -212,7 +216,7 @@ if (promptsEl && promptsGrid) {
     const output = document.createElement('div');
     output.className = 'prompt-output';
     output.title = 'Klik for at kopiere';
-    buildPromptOutput(output, prompt.tekst, tagMap);
+    buildPromptOutput(output, promptTekst, tagMap);
     card.appendChild(output);
 
     const actionBar = document.createElement('div');
