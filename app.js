@@ -35,7 +35,7 @@ const ACTION_BAR_HTML = `
   </a>
 `;
 
-const TAG_REGEX = /(^|[\s([{"'„])#([A-Za-zÆØÅæøå][A-Za-zÆØÅæøå0-9_-]*)(?::([^\s)\].,;!?]+(?:\|[^\s)\].,;!?]+)+))?/g;
+const TAG_REGEX = /(^|[\s([{"'„])#([A-Za-zÆØÅæøå][A-Za-zÆØÅæøå0-9_-]*)(?::([^\s)\].,;!?|]+(?:\|[^\s)\].,;!?|]+)+|[^\s)\].,;!?|+]+(?:\+[^\s)\].,;!?|+]+)+))?/g;
 
 function formatLabel(tag) {
   const spaced = tag
@@ -50,6 +50,15 @@ function formatLabel(tag) {
   return words.join(' ');
 }
 
+function formatOptionValue(opt) {
+  return opt.replace(/_/g, ' ');
+}
+
+function formatOptionLabel(opt) {
+  const val = formatOptionValue(opt);
+  return val.charAt(0).toUpperCase() + val.slice(1);
+}
+
 function extractTags(text) {
   const tags = [];
   const byName = new Map();
@@ -57,12 +66,24 @@ function extractTags(text) {
   let match;
   while ((match = TAG_REGEX.exec(text)) !== null) {
     const name = match[2];
-    const options = match[3] ? match[3].split('|') : null;
+    const rawOpts = match[3];
+    let type = 'text';
+    let options = null;
+    if (rawOpts) {
+      if (rawOpts.includes('|')) {
+        type = 'select';
+        options = rawOpts.split('|');
+      } else if (rawOpts.includes('+')) {
+        type = 'multi';
+        options = rawOpts.split('+');
+      }
+    }
     if (!byName.has(name)) {
-      const entry = { name, options };
+      const entry = { name, type, options };
       byName.set(name, entry);
       tags.push(entry);
-    } else if (options && !byName.get(name).options) {
+    } else if (type !== 'text' && byName.get(name).type === 'text') {
+      byName.get(name).type = type;
       byName.get(name).options = options;
     }
   }
@@ -76,7 +97,7 @@ function buildPromptOutput(container, text, tagMap) {
   while ((match = TAG_REGEX.exec(text)) !== null) {
     const prefix = match[1];
     const tag = match[2];
-    const options = tagMap ? tagMap.get(tag) : null;
+    const entry = tagMap ? tagMap.get(tag) : null;
     if (match.index > lastIndex) {
       container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
     }
@@ -85,7 +106,13 @@ function buildPromptOutput(container, text, tagMap) {
     }
     const span = document.createElement('span');
     span.dataset.bind = tag;
-    span.textContent = options ? options[0] : `[${tag}]`;
+    if (entry && entry.type === 'select') {
+      span.textContent = formatOptionValue(entry.options[0]);
+    } else if (entry && entry.type === 'multi') {
+      span.textContent = 'ingen særlige';
+    } else {
+      span.textContent = `[${tag}]`;
+    }
     container.appendChild(span);
     lastIndex = match.index + match[0].length;
   }
@@ -154,7 +181,7 @@ if (promptsEl && promptsGrid) {
       ? `${prompt.tekst}\n${promptSuffix}`
       : prompt.tekst;
     const tags = extractTags(promptTekst);
-    const tagMap = new Map(tags.map(t => [t.name, t.options]));
+    const tagMap = new Map(tags.map(t => [t.name, t]));
 
     const card = document.createElement('article');
     card.className = 'card';
@@ -174,39 +201,66 @@ if (promptsEl && promptsGrid) {
       const controls = document.createElement('div');
       controls.className = 'controls';
 
-      tags.forEach(({ name, options }) => {
+      tags.forEach(({ name, type, options }) => {
         const labelText = formatLabel(name);
         const inputId = `prompt-${cardNumber}-${name}`;
 
         const group = document.createElement('div');
-        group.className = 'control-group';
+        group.className = type === 'multi' ? 'control-group control-group-full' : 'control-group';
 
-        const label = document.createElement('label');
-        label.setAttribute('for', inputId);
-        label.textContent = labelText;
+        if (type === 'multi') {
+          const label = document.createElement('span');
+          label.className = 'control-label';
+          label.id = `${inputId}-label`;
+          label.textContent = labelText;
 
-        let control;
-        if (options) {
-          control = document.createElement('select');
-          control.id = inputId;
-          control.dataset.var = name;
+          const chipGroup = document.createElement('div');
+          chipGroup.className = 'chip-group';
+          chipGroup.setAttribute('role', 'group');
+          chipGroup.setAttribute('aria-labelledby', `${inputId}-label`);
+          chipGroup.dataset.multi = name;
+
           options.forEach(opt => {
-            const optionEl = document.createElement('option');
-            optionEl.value = opt;
-            optionEl.textContent = opt.charAt(0).toUpperCase() + opt.slice(1);
-            control.appendChild(optionEl);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'chip';
+            btn.setAttribute('aria-pressed', 'false');
+            btn.dataset.value = formatOptionValue(opt);
+            btn.textContent = formatOptionLabel(opt);
+            chipGroup.appendChild(btn);
           });
+
+          group.appendChild(label);
+          group.appendChild(chipGroup);
         } else {
-          control = document.createElement('input');
-          control.type = 'text';
-          control.id = inputId;
-          control.dataset.var = name;
-          control.placeholder = `Indtast ${labelText.toLowerCase()}...`;
-          control.autocomplete = 'off';
+          const label = document.createElement('label');
+          label.setAttribute('for', inputId);
+          label.textContent = labelText;
+
+          let control;
+          if (type === 'select') {
+            control = document.createElement('select');
+            control.id = inputId;
+            control.dataset.var = name;
+            options.forEach(opt => {
+              const optionEl = document.createElement('option');
+              optionEl.value = formatOptionValue(opt);
+              optionEl.textContent = formatOptionLabel(opt);
+              control.appendChild(optionEl);
+            });
+          } else {
+            control = document.createElement('input');
+            control.type = 'text';
+            control.id = inputId;
+            control.dataset.var = name;
+            control.placeholder = `Indtast ${labelText.toLowerCase()}...`;
+            control.autocomplete = 'off';
+          }
+
+          group.appendChild(label);
+          group.appendChild(control);
         }
 
-        group.appendChild(label);
-        group.appendChild(control);
         controls.appendChild(group);
       });
 
@@ -256,6 +310,22 @@ document.querySelectorAll('.card').forEach(card => {
     };
     control.addEventListener('input', update);
     control.addEventListener('change', update);
+  });
+
+  card.querySelectorAll('[data-multi]').forEach(chipGroup => {
+    const name = chipGroup.dataset.multi;
+    chipGroup.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isActive = btn.classList.toggle('active');
+        btn.setAttribute('aria-pressed', String(isActive));
+        const selected = Array.from(chipGroup.querySelectorAll('.chip.active'))
+          .map(el => el.dataset.value);
+        const val = selected.length > 0 ? selected.join(', ') : 'ingen særlige';
+        card.querySelectorAll(`[data-bind="${name}"]`).forEach(span => {
+          span.textContent = val;
+        });
+      });
+    });
   });
 
   const handleCopy = () => {

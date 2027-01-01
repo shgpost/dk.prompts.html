@@ -25,7 +25,8 @@
     TILFØJ NYE PROMPTS HERUNDER:
     - Start hver prompt med "## Titel"
     - #Feltnavn bliver automatisk til et tekstfelt (fx #Fra, #Til, #Afrejsedato)
-    - #Feltnavn:valg1|valg2 bliver automatisk til en dropdown/select (fx #Billettype:direkte|retur)
+    - #Feltnavn:valg1|valg2 bliver automatisk til en dropdown/select (vælg én)
+    - #Feltnavn:valg1+valg2+valg3 bliver automatisk til klikbare chips (vælg flere, brug _ for mellemrum)
     - Ingen HTML eller JavaScript nødvendig!
   -->
   <script type="text/plain" id="prompts" data-suffix="Angiv alle priser i DKK.">
@@ -41,7 +42,8 @@ Du er en erfaren prisanalytiker med speciale i hoteller og ferieboliger.
 Find de overnatningsmuligheder, der giver mest værdi for pengene – også muligheder, som bookingportalerne ikke selv fremhæver: nærliggende kvarterer med nem transport, direkte booking hos hotellet over for portaler, opdeling af opholdet ved store prisforskelle mellem hverdage og weekend samt rabatmuligheder på Airbnb (fx længere ophold eller velanmeldte udlejere).
 Medtag kun steder med gode anmeldelser (udelad dårligt bedømte hoteller og boliger). Sammenlign den samlede pris inkl. rengørings-, service- og turistskatter for både hoteller og Airbnb, forklar prisforskellen, og opstil de løsninger, der giver bedst værdi for pengene, i prioriteret rækkefølge.
 
-Ophold: #By | Antal personer: #AntalPersoner:1|2|3|4|5|6+ | Ankomst: #Ankomst | Antal dage: #AntalDage.
+Ophold: #By | Antal personer: #AntalPersoner | Ankomst: #Ankomst | Antal dage: #AntalDage.
+Prioriteter: #Prioriteter:beliggenhed+transport+familievenligt+roligt+køkken+gratis_afbestilling.
   </script>
 
   <script src="app.js"></script>
