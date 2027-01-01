@@ -9,7 +9,7 @@ En letvægts, afhængighedsfri statisk HTML/CSS/JS-webapplikation med strukturer
 ## Sider
 
 - **Analyse** ([index.html](index.html) / [live](https://shgpost.github.io/dk.prompts.html/)) – 9 strukturerede analyse- og læringsprompts med fælles kildefelt.
-- **Bedste pris** ([bedste-pris.html](bedste-pris.html) / [live](https://shgpost.github.io/dk.prompts.html/bedste-pris.html)) – Mobilvenlig side til prisjagt (fly, hoteller og Airbnb). Nye prompts tilføjes som ren tekst med `## Titel`, hvor `#Feltnavn` bliver til et tekstfelt, `#Feltnavn:valg1|valg2` og `#Feltnavn:valg1+valg2` bliver til klikbare chips (enkelt-/flervalg), og `#date`/`#Feltnavn:date` bliver til en datovælger med valgfri varighed.
+- **Bedste pris** ([bedste-pris.html](bedste-pris.html) / [live](https://shgpost.github.io/dk.prompts.html/bedste-pris.html)) – Mobilvenlig side til prisjagt (fly, transport, hoteller og Airbnb). Nye prompts tilføjes som ren tekst med `## Titel`, hvor `#Feltnavn` bliver til et tekstfelt, `#Feltnavn:valg1|valg2` og `#Feltnavn:valg1+valg2` bliver til klikbare chips (enkelt-/flervalg), og `#date`/`#Feltnavn:date` bliver til en datovælger med valgfri varighed.
 
 ## Funktioner
 
