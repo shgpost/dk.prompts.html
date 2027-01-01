@@ -9,7 +9,7 @@ En letvægts, afhængighedsfri statisk HTML/CSS/JS-webapplikation med strukturer
 ## Sider
 
 - **Analyse** ([index.html](index.html) / [live](https://shgpost.github.io/dk.prompts.html/)) – 9 strukturerede analyse- og læringsprompts med fælles kildefelt.
-- **Bedste pris** ([bedste-pris.html](bedste-pris.html) / [live](https://shgpost.github.io/dk.prompts.html/bedste-pris.html)) – Mobilvenlig side til prisjagt (fly, hoteller og Airbnb). Nye prompts tilføjes som ren tekst med `## Titel`, hvor `#Feltnavn` bliver til et tekstfelt, `#Feltnavn:valg1|valg2` bliver til en dropdown, og `#Feltnavn:valg1+valg2` bliver til klikbare chips (flere valg).
+- **Bedste pris** ([bedste-pris.html](bedste-pris.html) / [live](https://shgpost.github.io/dk.prompts.html/bedste-pris.html)) – Mobilvenlig side til prisjagt (fly, hoteller og Airbnb). Nye prompts tilføjes som ren tekst med `## Titel`, hvor `#Feltnavn` bliver til et tekstfelt, `#Feltnavn:valg1|valg2` og `#Feltnavn:valg1+valg2` bliver til klikbare chips (enkelt-/flervalg), og `#date`/`#Feltnavn:date` bliver til en datovælger med valgfri varighed.
 
 ## Funktioner
 
@@ -73,10 +73,10 @@ Siderne deler fælles styling og logik uden eksterne afhængigheder:
 - **[app.js](app.js):** Fælles JavaScript, som:
   - indsætter SVG-gradienten til Gemini-ikonerne og udfylder `.action-bar` på alle kort med kopier-knap, statusbesked og links til Gemini, ChatGPT og Grok,
   - binder `[data-var]`-felter live til `<span data-bind="...">`,
-  - parser ren tekst (`## Titel`, `#Feltnavn`, `#Feltnavn:valg1|valg2` og `#Feltnavn:valg1+valg2`) fra `<script type="text/plain" id="prompts">` på sider som `bedste-pris.html`,
+  - parser ren tekst (`## Titel`, `#Feltnavn`, `#Feltnavn:valg1|valg2`, `#Feltnavn:valg1+valg2` og `#date`/`#Feltnavn:date`) fra `<script type="text/plain" id="prompts">` på sider som `bedste-pris.html`,
   - håndterer kopiering til udklipsholderen (og vedhæfter `#source-input`, hvis siden har et kildefelt).
 - **[index.html](index.html):** 9 analyse- og læringsprompts som `<article class="card">`-elementer med et fælles kildefelt (`#source-input`).
-- **[bedste-pris.html](bedste-pris.html):** Enkel skabelon til ren-tekst prompts, hvor `## Titel` starter et nyt kort, `#Feltnavn` bliver til et tekstfelt, `#Feltnavn:valg1|valg2` bliver til en dropdown, og `#Feltnavn:valg1+valg2` bliver til klikbare chips.
+- **[bedste-pris.html](bedste-pris.html):** Enkel skabelon til ren-tekst prompts, hvor `## Titel` starter et nyt kort, `#Feltnavn` bliver til et tekstfelt, `#Feltnavn:valg1|valg2` bliver til enkeltvalg-chips, `#Feltnavn:valg1+valg2` bliver til flervalg-chips, og `#date`/`#Feltnavn:date` bliver til en datovælger med valgfri varighed.
 
 ## Bidrag
 

@@ -40,21 +40,24 @@ Siden **Bedste pris** ([bedste-pris.html](bedste-pris.html)) samler prompts til 
 
 ```text
 ## Find billigste hotel
-Sammenlign #Type:hotel|Airbnb i #By for #AntalPersoner med ankomst #Ankomst.
+Sammenlign #Type:hotel|Airbnb i #By for #AntalPersoner | Dato: #date.
 Prioriteter: #Prioriteter:beliggenhed+familievenligt+gratis_afbestilling.
 Vis forskellen mellem direkte booking og bookingportaler inkl. gebyrer.
 ```
 
+- `## Titel` opretter automatisk et nyt promptkort.
+- `#Feltnavn` bliver til et tekstfelt, mens de øvrige syntakser styrer felttypen:
+
 | Syntaks | Bliver automatisk til | Betydning |
 |---|---|---|
-| `#Feltnavn` | Tekstfelt (`<input>`) | Frit svar (fx `#By`, `#Ankomst`, `#AntalPersoner`) |
-| `#Feltnavn:valg1\|valg2` | Dropdown (`<select>`) | Vælg **én** (`\|` = eller) |
+| `#Feltnavn` | Tekstfelt (`<input>`) | Frit svar (fx `#By`, `#AntalPersoner`) |
+| `#Feltnavn:valg1\|valg2` | Klikbare chips (single-select) | Vælg **én** (`\|` = eller) |
 | `#Feltnavn:valg1+valg2+valg3` | Klikbare chips (multi-select) | Vælg **flere** (`+` = og) |
+| `#date` eller `#Feltnavn:date` | Datovælger + valgfri varighed | Vælg dato og evt. antal dage |
 
-- `## Titel` opretter automatisk et nyt promptkort.
-- Brug `_` i chip-/dropdown-valg for mellemrum (fx `gratis_afbestilling` vises som **Gratis afbestilling** og indsættes som `gratis afbestilling`).
-- Valgte chips indsættes kommasepareret i prompten; hvis ingen er valgt, indsættes `ingen særlige`.
-- CamelCase og underscores i feltnavne bliver automatisk formateret til læsbare etiketter (fx `#AntalPersoner` → **Antal personer**).
+- Brug `_` i chip-valg for mellemrum (fx `gratis_afbestilling` vises som **Gratis afbestilling** og indsættes som `gratis afbestilling`).
+- Valgte multi-select chips indsættes kommasepareret i prompten; hvis ingen er valgt, indsættes `ingen særlige`.
+- CamelCase og underscores i feltnavne bliver automatisk formateret til læsbare etiketter (fx `#AntalPersoner` → **Antal personer**, `#date` → **Dato**).
 
 ### På `index.html` (HTML-kort)
 
@@ -100,7 +103,7 @@ Brug følgende skabelon som udgangspunkt:
 - **Skriv klart dansk:** Både brugerflade og prompts bør være skrevet på letlæseligt og præcist dansk.
 - **Gør prompts konkrete og kildeforankrede:** Undgå vage instruktioner. Angiv tydeligt ønsket format, begrænsninger og hvordan manglende data skal håndteres.
 - **Test før PR:** Verificér i en browser, at:
-  - På `bedste-pris.html`: `#Feltnavn`, `#Feltnavn:valg1|valg2` og `#Feltnavn:valg1+valg2` (chips) bliver til de rigtige felter og opdaterer prompten live.
+  - På `bedste-pris.html`: `#Feltnavn`, `#Feltnavn:valg1|valg2` (enkeltvalg-chips), `#Feltnavn:valg1+valg2` (flervalg-chips) og `#date`/`#Feltnavn:date` (datovælger + valgfri varighed) bliver til de rigtige felter og opdaterer prompten live.
   - På `index.html`: alle `data-var`-felter opdaterer promptteksten korrekt, og kopiering virker både med og uden indhold i feltet **Kilde**.
   - Kortet ser pænt ud og er nemt at bruge på både desktop og smalle skærme (mobilbredde).
 

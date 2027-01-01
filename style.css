@@ -210,6 +210,25 @@ textarea#source-input:focus {
   flex: 1 1 100%;
 }
 
+.control-group-date {
+  flex: 1 1 250px;
+}
+
+.date-inputs {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.date-inputs .date-picker {
+  flex: 1 1 145px;
+  min-width: 0;
+}
+
+.date-inputs .date-duration {
+  flex: 0 1 120px;
+  min-width: 95px;
+}
+
 .control-group label,
 .control-group .control-label {
   font-size: 0.68rem;
@@ -253,7 +272,8 @@ textarea#source-input:focus {
 
 select,
 input[type="text"],
-input[type="number"] {
+input[type="number"],
+input[type="date"] {
   width: 100%;
   padding: 0.35rem 0.5rem;
   border: 1px solid var(--border);
@@ -365,9 +385,18 @@ input:focus {
   select,
   input[type="text"],
   input[type="number"],
+  input[type="date"],
   textarea#source-input {
     font-size: 16px;
     min-height: 40px;
+  }
+
+  .date-inputs {
+    flex-wrap: wrap;
+  }
+
+  .date-inputs .date-duration {
+    flex: 1 1 110px;
   }
 
   .control-group {

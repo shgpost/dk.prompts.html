@@ -35,9 +35,40 @@ const ACTION_BAR_HTML = `
   </a>
 `;
 
-const TAG_REGEX = /(^|[\s([{"'„])#([A-Za-zÆØÅæøå][A-Za-zÆØÅæøå0-9_-]*)(?::([^\s)\].,;!?|]+(?:\|[^\s)\].,;!?|]+)+|[^\s)\].,;!?|+]+(?:\+[^\s)\].,;!?|+]+)+))?/g;
+const TAG_REGEX = /(^|[\s([{"'„])#([A-Za-zÆØÅæøå][A-Za-zÆØÅæøå0-9_-]*)(?::(date(?=$|[\s)\].,;!?])|[^\s)\].,;!?|]+(?:\|[^\s)\].,;!?|]+)+|[^\s)\].,;!?|+]+(?:\+[^\s)\].,;!?|+]+)+))?/g;
+
+const DANISH_MONTHS = [
+  'januar', 'februar', 'marts', 'april', 'maj', 'juni',
+  'juli', 'august', 'september', 'oktober', 'november', 'december'
+];
+
+function parseISODate(iso) {
+  const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+
+function formatDanishDate(d) {
+  return `${d.getDate()}. ${DANISH_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function formatDateRange(isoDate, durationRaw) {
+  const start = parseISODate(isoDate);
+  const days = parseInt(durationRaw, 10);
+  const hasDays = Number.isInteger(days) && days > 0;
+  const daysLabel = hasDays ? `${days} ${days === 1 ? 'dag' : 'dage'}` : '';
+
+  if (start && hasDays) {
+    const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + days);
+    return `${formatDanishDate(start)} – ${formatDanishDate(end)} (${daysLabel})`;
+  }
+  if (start) return formatDanishDate(start);
+  if (hasDays) return daysLabel;
+  return null;
+}
 
 function formatLabel(tag) {
+  if (tag.toLowerCase() === 'date') return 'Dato';
   const spaced = tag
     .replace(/[_-]+/g, ' ')
     .replace(/([a-zæøå0-9])([A-ZÆØÅ])/g, '$1 $2')
@@ -69,9 +100,11 @@ function extractTags(text) {
     const rawOpts = match[3];
     let type = 'text';
     let options = null;
-    if (rawOpts) {
+    if (rawOpts === 'date' || (!rawOpts && (name.toLowerCase() === 'date' || name.toLowerCase() === 'dato'))) {
+      type = 'date';
+    } else if (rawOpts) {
       if (rawOpts.includes('|')) {
-        type = 'select';
+        type = 'single';
         options = rawOpts.split('|');
       } else if (rawOpts.includes('+')) {
         type = 'multi';
@@ -106,10 +139,12 @@ function buildPromptOutput(container, text, tagMap) {
     }
     const span = document.createElement('span');
     span.dataset.bind = tag;
-    if (entry && entry.type === 'select') {
+    if (entry && entry.type === 'single') {
       span.textContent = formatOptionValue(entry.options[0]);
     } else if (entry && entry.type === 'multi') {
       span.textContent = 'ingen særlige';
+    } else if (entry && entry.type === 'date') {
+      span.textContent = `[${formatLabel(tag).toLowerCase()}]`;
     } else {
       span.textContent = `[${tag}]`;
     }
@@ -206,9 +241,15 @@ if (promptsEl && promptsGrid) {
         const inputId = `prompt-${cardNumber}-${name}`;
 
         const group = document.createElement('div');
-        group.className = type === 'multi' ? 'control-group control-group-full' : 'control-group';
+        if (type === 'multi' || (type === 'single' && options.length > 3)) {
+          group.className = 'control-group control-group-full';
+        } else if (type === 'date') {
+          group.className = 'control-group control-group-date';
+        } else {
+          group.className = 'control-group';
+        }
 
-        if (type === 'multi') {
+        if (type === 'single' || type === 'multi') {
           const label = document.createElement('span');
           label.className = 'control-label';
           label.id = `${inputId}-label`;
@@ -216,15 +257,20 @@ if (promptsEl && promptsGrid) {
 
           const chipGroup = document.createElement('div');
           chipGroup.className = 'chip-group';
-          chipGroup.setAttribute('role', 'group');
+          chipGroup.setAttribute('role', type === 'single' ? 'radiogroup' : 'group');
           chipGroup.setAttribute('aria-labelledby', `${inputId}-label`);
-          chipGroup.dataset.multi = name;
+          if (type === 'single') {
+            chipGroup.dataset.single = name;
+          } else {
+            chipGroup.dataset.multi = name;
+          }
 
-          options.forEach(opt => {
+          options.forEach((opt, i) => {
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'chip';
-            btn.setAttribute('aria-pressed', 'false');
+            const isActive = type === 'single' && i === 0;
+            btn.className = isActive ? 'chip active' : 'chip';
+            btn.setAttribute('aria-pressed', String(isActive));
             btn.dataset.value = formatOptionValue(opt);
             btn.textContent = formatOptionLabel(opt);
             chipGroup.appendChild(btn);
@@ -232,30 +278,45 @@ if (promptsEl && promptsGrid) {
 
           group.appendChild(label);
           group.appendChild(chipGroup);
+        } else if (type === 'date') {
+          const label = document.createElement('label');
+          label.setAttribute('for', inputId);
+          label.textContent = labelText;
+
+          const dateWrap = document.createElement('div');
+          dateWrap.className = 'date-inputs';
+          dateWrap.dataset.dateGroup = name;
+
+          const dateInput = document.createElement('input');
+          dateInput.type = 'date';
+          dateInput.id = inputId;
+          dateInput.className = 'date-picker';
+          dateInput.setAttribute('aria-label', labelText);
+
+          const durationInput = document.createElement('input');
+          durationInput.type = 'number';
+          durationInput.className = 'date-duration';
+          durationInput.min = '1';
+          durationInput.max = '365';
+          durationInput.inputMode = 'numeric';
+          durationInput.placeholder = 'Dage (valgfri)';
+          durationInput.setAttribute('aria-label', 'Varighed i dage (valgfri)');
+
+          dateWrap.appendChild(dateInput);
+          dateWrap.appendChild(durationInput);
+          group.appendChild(label);
+          group.appendChild(dateWrap);
         } else {
           const label = document.createElement('label');
           label.setAttribute('for', inputId);
           label.textContent = labelText;
 
-          let control;
-          if (type === 'select') {
-            control = document.createElement('select');
-            control.id = inputId;
-            control.dataset.var = name;
-            options.forEach(opt => {
-              const optionEl = document.createElement('option');
-              optionEl.value = formatOptionValue(opt);
-              optionEl.textContent = formatOptionLabel(opt);
-              control.appendChild(optionEl);
-            });
-          } else {
-            control = document.createElement('input');
-            control.type = 'text';
-            control.id = inputId;
-            control.dataset.var = name;
-            control.placeholder = `Indtast ${labelText.toLowerCase()}...`;
-            control.autocomplete = 'off';
-          }
+          const control = document.createElement('input');
+          control.type = 'text';
+          control.id = inputId;
+          control.dataset.var = name;
+          control.placeholder = `Indtast ${labelText.toLowerCase()}...`;
+          control.autocomplete = 'off';
 
           group.appendChild(label);
           group.appendChild(control);
@@ -312,6 +373,24 @@ document.querySelectorAll('.card').forEach(card => {
     control.addEventListener('change', update);
   });
 
+  card.querySelectorAll('[data-single]').forEach(chipGroup => {
+    const name = chipGroup.dataset.single;
+    chipGroup.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        chipGroup.querySelectorAll('.chip').forEach(other => {
+          other.classList.remove('active');
+          other.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        const val = btn.dataset.value;
+        card.querySelectorAll(`[data-bind="${name}"]`).forEach(span => {
+          span.textContent = val;
+        });
+      });
+    });
+  });
+
   card.querySelectorAll('[data-multi]').forEach(chipGroup => {
     const name = chipGroup.dataset.multi;
     chipGroup.querySelectorAll('.chip').forEach(btn => {
@@ -326,6 +405,23 @@ document.querySelectorAll('.card').forEach(card => {
         });
       });
     });
+  });
+
+  card.querySelectorAll('[data-date-group]').forEach(dateWrap => {
+    const name = dateWrap.dataset.dateGroup;
+    const dateInput = dateWrap.querySelector('.date-picker');
+    const durationInput = dateWrap.querySelector('.date-duration');
+    const fallback = `[${formatLabel(name).toLowerCase()}]`;
+    const update = () => {
+      const val = formatDateRange(dateInput.value, durationInput.value) || fallback;
+      card.querySelectorAll(`[data-bind="${name}"]`).forEach(span => {
+        span.textContent = val;
+      });
+    };
+    dateInput.addEventListener('input', update);
+    dateInput.addEventListener('change', update);
+    durationInput.addEventListener('input', update);
+    durationInput.addEventListener('change', update);
   });
 
   const handleCopy = () => {
